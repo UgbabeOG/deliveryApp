@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>QuickShip</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -25,23 +29,24 @@
     </header>
     <main>
       <div class="welcome-banner">
-        <a href="#"
-          ><img class="logo-image" src="./fav.jpeg" alt="logo image" />
-          <h1 class="">Ship, Manage, Track, Deliver!</h1>
+        <a href="#">
+          <img class="logo-image" src="./fav.jpeg" alt="QuickShip logo" />
+          <h1>Ship, Manage, Track, Deliver!</h1>
         </a>
       </div>
-      <div class="shadow deliveryForm" id="deliveryForm">
-        <form class="deliveryForm">
-          <h4 class="delivery-header">Track the progress of your package</h4>
-          <label class="label" for="recipientName">Recipient Name:</label>
-          <input type="text" id="recipientName" required />
+      <form class="shadow deliveryForm" id="deliveryForm">
+        <h4 class="delivery-header">Track the progress of your package</h4>
+        <label class="label" for="recipientName">Recipient Name:</label>
+        <input type="text" id="recipientName" required />
 
-          <label class="label" for="deliveryAddress">Tracking ID:</label>
-          <input id="deliveryAddress" type="text" required />
+        <label class="label" for="trackingId">Tracking ID:</label>
+        <input id="trackingId" type="text" required />
 
-          <button type="button" id="check-progress">Track Progress</button>
-        </form>
-      </div>
+        <button type="button" id="check-progress">Track Progress</button>
+        <div id="loader" class="hidden">
+          <div class="spinner"></div>
+        </div>
+      </form>
 
       <div id="deliveryStatus" class="hidden shadow">
         <h1>Your Delivery</h1>
@@ -51,17 +56,21 @@
           <p id="progress-value" class="progress-value"></p>
         </div>
         <div class="details-card">
-          <p>Sender: Monica V. Burdette</p>
-          <p>Recipient Name: Michael Long</p>
           <p>
-            Current Location: Julius Nyerere International Airport
-            <!-- <b
-              >Kindly make your clearance payment with the Australian Border
-              Force, using a broker of your choice.</b
-            > -->
+            <span class="detail-label">Sender:</span> Jacob Fatu (c/o: XSTO
+            Mobility)
           </p>
-          <p>Destination: 470-780 Cottonwood RD. Susanville CA, 96130, USA.</p>
-          <p class="details">
+          <p><span class="detail-label">Recipient Name:</span> Mary McCoy</p>
+          <p>
+            <span class="detail-label">Origin:</span> Unit 1 Langley Mill,
+            Manchester, United Kingdom
+          </p>
+          <p>
+            <span class="detail-label">Destination:</span>
+            177 E Trident Pittsburgh, California 94565 City/State: California
+            Zipcode 94565. USA.
+          </p>
+          <p class="details-footer">
             Your package is on its way. <br />
             Total estimated delivery time 5 days.
           </p>
@@ -83,7 +92,8 @@
           </li>
         </ul>
         <div class="copyright">
-          © <span id="copyright"></span> QuickShip. All Rights Reserved.
+          © <span id="copyright">2024</span> QuickShip by RavenzResearch. All
+          Rights Reserved.
         </div>
       </div>
     </footer>
